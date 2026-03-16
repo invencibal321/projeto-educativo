@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>⚗️ Reações Químicas • Explorer</title>
+    <title>Reações Químicas · site interativo</title>
     <style>
         * {
             margin: 0;
@@ -14,512 +14,572 @@
         }
 
         body {
-            background-color: var(--bg);
-            color: var(--text);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            min-height: 100vh;
-            padding: 1.5rem 1rem 3rem;
+            background-color: var(--bg-primario);
+            color: var(--texto-primario);
+            line-height: 1.5;
+            padding: 1.5rem;
         }
 
-        /* Variáveis dos temas */
-        :root {
-            --bg: #f5f5f7;
-            --text: #1e1e2f;
-            --card-bg: #ffffff;
-            --nav-bg: #e4e4ed;
-            --accent: #2c3e50;
-            --border: #cbd5e1;
-            --shadow: rgba(0, 0, 0, 0.05);
-            --btn-hover: #d1d5db;
-        }
-
-        /* Temas dinâmicos */
-        body.tema-preto {
-            --bg: #121212;
-            --text: #eaeef2;
-            --card-bg: #1e1e2e;
-            --nav-bg: #2a2a3a;
-            --accent: #a0b9c6;
-            --border: #3e4a5e;
-            --shadow: rgba(0,0,0,0.6);
-            --btn-hover: #3a3a50;
-        }
-
+        /* VARIÁVEIS DE COR (temas) */
         body.tema-branco {
-            --bg: #f0f4fa;
-            --text: #0b1c2f;
-            --card-bg: #ffffff;
-            --nav-bg: #dee6f0;
-            --accent: #1e4a6d;
-            --border: #b3c7db;
-            --shadow: rgba(0, 0, 0, 0.04);
-            --btn-hover: #c2d2e6;
+            --bg-primario: #f8fafc;
+            --bg-card: #ffffff;
+            --texto-primario: #0f172a;
+            --texto-secundario: #334155;
+            --borda: #e2e8f0;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --nav-bg: #ffffffdd;
+            --sombra: 0 10px 25px -5px rgba(0,0,0,0.05);
+            --bloco-exemplo: #f1f5f9;
+            --quiz-acerto: #16a34a;
+            --quiz-erro: #dc2626;
+        }
+
+        body.tema-preto {
+            --bg-primario: #0a0a0a;
+            --bg-card: #1a1a1a;
+            --texto-primario: #e5e5e5;
+            --texto-secundario: #a3a3a3;
+            --borda: #2e2e2e;
+            --accent: #6b7280;
+            --accent-hover: #9ca3af;
+            --nav-bg: #1a1a1aea;
+            --sombra: 0 10px 25px -5px rgba(255,255,255,0.03);
+            --bloco-exemplo: #262626;
+            --quiz-acerto: #4ade80;
+            --quiz-erro: #f87171;
         }
 
         body.tema-azul {
-            --bg: #d9e9ff;
-            --text: #012b4b;
-            --card-bg: #f2f9ff;
-            --nav-bg: #bed9ff;
-            --accent: #005c9e;
-            --border: #8cb3d9;
-            --shadow: rgba(0, 70, 120, 0.2);
-            --btn-hover: #a6c9ff;
+            --bg-primario: #dbeafe;
+            --bg-card: #eff6ff;
+            --texto-primario: #1e3a8a;
+            --texto-secundario: #1e40af;
+            --borda: #bfdbfe;
+            --accent: #1e3a8a;
+            --accent-hover: #2563eb;
+            --nav-bg: #ffffffaa;
+            --sombra: 0 10px 25px -5px #1e3a8a20;
+            --bloco-exemplo: #ffffff;
+            --quiz-acerto: #166534;
+            --quiz-erro: #991b1b;
         }
 
         body.tema-rosa {
-            --bg: #ffe4f2;
-            --text: #3e1f32;
-            --card-bg: #fff1fa;
-            --nav-bg: #ffd6e8;
-            --accent: #b43e6e;
-            --border: #f0b0cb;
-            --shadow: rgba(180, 60, 110, 0.15);
-            --btn-hover: #ffc0db;
+            --bg-primario: #fdf2f8;
+            --bg-card: #ffffff;
+            --texto-primario: #831843;
+            --texto-secundario: #9d174d;
+            --borda: #fbcfe8;
+            --accent: #db2777;
+            --accent-hover: #be185d;
+            --nav-bg: #ffffffdd;
+            --sombra: 0 10px 25px -5px #ec489a40;
+            --bloco-exemplo: #fce7f3;
+            --quiz-acerto: #16a34a;
+            --quiz-erro: #b91c1c;
         }
 
+        /* UTILITÁRIOS */
         .container {
             max-width: 1200px;
-            width: 100%;
+            margin: 0 auto;
         }
 
-        /* SEÇÃO NAV/ABAS + TROCA DE COR */
-        .top-bar {
+        /* NAVBAR / ABA */
+        .nav-bar {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            background-color: var(--nav-bg);
-            padding: 0.75rem 1.5rem;
+            background: var(--nav-bg);
+            backdrop-filter: blur(6px);
+            padding: 0.9rem 1.8rem;
             border-radius: 60px;
-            margin-bottom: 2.5rem;
-            box-shadow: 0 4px 12px var(--shadow);
-            border: 1px solid var(--border);
+            border: 1px solid var(--borda);
+            box-shadow: var(--sombra);
+            margin-bottom: 2rem;
         }
 
-        .nav-aba {
+        .nav-links {
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.25rem 0.5rem;
-        }
-
-        .nav-aba a {
-            text-decoration: none;
-            color: var(--text);
+            gap: 2rem;
             font-weight: 600;
-            padding: 0.5rem 1.2rem;
-            border-radius: 40px;
-            background: transparent;
-            transition: 0.2s;
-            font-size: 0.95rem;
-            border: 1px solid transparent;
         }
 
-        .nav-aba a:hover {
-            background: var(--card-bg);
-            border-color: var(--accent);
+        .nav-links a {
+            text-decoration: none;
+            color: var(--texto-primario);
+            padding: 0.3rem 0;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: var(--accent);
             color: var(--accent);
         }
 
-        .tema-switch {
+        .tema-switcher {
             display: flex;
-            gap: 0.5rem;
+            gap: 0.8rem;
         }
 
-        .cor-btn {
-            width: 38px;
-            height: 38px;
+        .circulo-cor {
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
-            border: 2px solid var(--border);
+            border: 2px solid var(--borda);
             cursor: pointer;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            transition: transform 0.1s, border 0.2s;
-        }
-        .cor-btn:hover { transform: scale(1.12); border-color: var(--text); }
-        .btn-preto { background: #1e1e2e; }
-        .btn-branco { background: #ffffff; border: 2px solid #222; }
-        .btn-azul { background: #005c9e; }
-        .btn-rosa { background: #f7b0d0; }
-
-        /* cabeçalho */
-        .titulo-principal {
-            font-size: 2.5rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            margin: 0 0 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: var(--accent);
         }
 
-        .subtitulo {
+        .circulo-cor.branco { background: #f8fafc; }
+        .circulo-cor.preto { background: #0a0a0a; }
+        .circulo-cor.azul { background: #2563eb; }
+        .circulo-cor.rosa { background: #db2777; }
+
+        /* ABAS DE CONTEÚDO (simulação de abas) */
+        .pagina {
+            display: none;
+            animation: fade 0.3s;
+        }
+
+        .pagina.ativa {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.3; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* cards e seções */
+        .card {
+            background: var(--bg-card);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid var(--borda);
+            box-shadow: var(--sombra);
             margin-bottom: 2rem;
-            font-size: 1.2rem;
-            border-left: 5px solid var(--accent);
-            padding-left: 1.2rem;
-            opacity: 0.9;
         }
 
-        /* 5 cards retangulares (exemplos) */
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        h2 { font-size: 1.8rem; margin: 1.5rem 0 1rem; }
+        h3 { font-size: 1.3rem; margin: 1rem 0; }
+
         .exemplos-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 1.2rem;
-            margin: 2.5rem 0 2rem;
+            margin: 2rem 0;
         }
 
-        .card-exemplo {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 1.4rem 0.8rem;
+        .exemplo-item {
+            background: var(--bloco-exemplo);
+            border-radius: 1.5rem;
+            padding: 1.8rem 1.2rem;
             text-align: center;
-            box-shadow: 0 6px 14px var(--shadow);
-            transition: 0.15s;
+            border: 1px solid var(--borda);
             font-weight: 600;
-            font-size: 1.05rem;
-            backdrop-filter: blur(2px);
-        }
-        .card-exemplo:hover { transform: translateY(-4px); border-color: var(--accent); }
-
-        .card-exemplo small {
-            display: block;
-            font-weight: 400;
-            margin-top: 8px;
-            font-size: 0.9rem;
-            opacity: 0.8;
+            font-size: 1.2rem;
+            box-shadow: var(--sombra);
         }
 
-        /* tópico grande (explicação) */
-        .topico-grande {
-            background: var(--card-bg);
-            border-radius: 40px;
-            padding: 2.2rem 2.5rem;
-            margin: 2.2rem 0 3rem;
-            border: 1px solid var(--border);
-            box-shadow: 0 15px 25px var(--shadow);
-        }
-
-        .topico-grande h2 {
-            font-size: 2rem;
-            font-weight: 650;
-            color: var(--accent);
-            margin-bottom: 1.2rem;
-            border-bottom: 2px dashed var(--border);
-            padding-bottom: 0.5rem;
-        }
-
-        .topico-grande p {
-            line-height: 1.7;
+        .texto-grande {
             font-size: 1.15rem;
-            margin: 1.2rem 0;
-            text-align: justify;
+            background: var(--bloco-exemplo);
+            padding: 2rem;
+            border-radius: 2rem;
+            border-left: 8px solid var(--accent);
         }
 
-        /* perguntas */
-        .perguntas-section {
-            background: var(--card-bg);
-            border-radius: 40px;
-            padding: 2rem 2rem 1.8rem;
-            border: 1px solid var(--border);
-            margin: 1.5rem 0 2rem;
+        /* QUIZ */
+        .quiz-container {
+            background: var(--bg-card);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid var(--borda);
         }
 
-        .perguntas-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-        }
-
-        .perguntas-header h3 {
-            font-size: 1.9rem;
-            font-weight: 600;
-            color: var(--accent);
-        }
-
-        #resetQuestionsBtn {
-            background: var(--accent);
-            color: var(--card-bg);
-            border: none;
-            padding: 0.8rem 1.8rem;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            border: 1px solid var(--border);
-            transition: 0.2s;
-        }
-        #resetQuestionsBtn:hover {
-            filter: brightness(1.2);
-            transform: scale(1.02);
-        }
-
-        .lista-perguntas {
-            display: flex;
-            flex-direction: column;
-            gap: 1.4rem;
-        }
-
-        .pergunta-item {
-            background: var(--nav-bg);
-            border-radius: 30px;
-            padding: 1rem 2rem 1.2rem;
-            border-left: 10px solid var(--accent);
-            box-shadow: 0 4px 10px var(--shadow);
+        .pergunta-card {
+            background: var(--bloco-exemplo);
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid var(--borda);
         }
 
         .pergunta-texto {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
+            margin-bottom: 1rem;
         }
 
-        .dificuldade {
-            font-size: 0.8rem;
-            background: var(--card-bg);
-            padding: 0.3rem 1rem;
-            border-radius: 30px;
-            font-weight: 600;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-        }
-
-        .resposta-area {
-            display: flex;
-            margin-top: 0.8rem;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .resposta-area input {
-            flex: 2 1 200px;
-            padding: 0.7rem 1.2rem;
-            border-radius: 60px;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            color: var(--text);
-            font-size: 1rem;
-            outline: none;
-        }
-
-        .resposta-area input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
-        }
-
-        .resposta-area button {
-            background: var(--accent);
-            color: var(--card-bg);
-            border: none;
-            padding: 0.6rem 1.6rem;
-            border-radius: 60px;
-            font-weight: 600;
+        .alternativas label {
+            display: block;
+            padding: 0.8rem 1.2rem;
+            margin: 0.5rem 0;
+            background: var(--bg-card);
+            border-radius: 40px;
+            border: 1px solid var(--borda);
             cursor: pointer;
-            border: 1px solid var(--border);
-            transition: 0.2s;
+            transition: 0.1s;
         }
-        .resposta-area button:hover {
-            filter: brightness(1.2);
+
+        .alternativas label:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        input[type="radio"] {
+            margin-right: 12px;
+            accent-color: var(--accent);
+            transform: scale(1.1);
         }
 
         .feedback {
-            margin-top: 6px;
-            font-size: 0.95rem;
-            font-style: italic;
-            color: var(--accent);
+            margin-top: 0.8rem;
+            font-weight: 600;
         }
 
-        .footer {
-            margin-top: 3rem;
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: scale(1.02);
+        }
+
+        .btn-secundario {
+            background: transparent;
+            color: var(--texto-primario);
+            border: 2px solid var(--borda);
+            margin-left: 1rem;
+        }
+
+        .btn-secundario:hover {
+            background: var(--borda);
+        }
+
+        .acoes-quiz {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            align-items: center;
+        }
+
+        hr {
+            border: 1px solid var(--borda);
+            margin: 2rem 0;
+        }
+
+        /* rodapé */
+        footer {
             text-align: center;
+            color: var(--texto-secundario);
+            margin-top: 3rem;
             font-size: 0.9rem;
-            opacity: 0.6;
+        }
+
+        /* responsividade */
+        @media (max-width: 600px) {
+            .nav-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
         }
     </style>
 </head>
-<body class="tema-branco"> <!-- tema inicial -->
+<body class="tema-branco">
     <div class="container">
 
-        <!-- barra superior com abas + cores -->
-        <div class="top-bar">
-            <div class="nav-aba">
-                <a href="#">⚛️ Início</a>
-                <a href="#">🔥 Tipos</a>
-                <a href="#">📊 Cinética</a>
-                <a href="#">🧪 Laboratório</a>
-                <a href="#">🌍 Cotidiano</a>
-                <a href="#">📚 História</a>
+        <!-- barra de navegação + abas + cor -->
+        <div class="nav-bar">
+            <div class="nav-links">
+                <a href="#" data-pagina="home" class="link-aba ativo">início</a>
+                <a href="#" data-pagina="explicacao" class="link-aba">explicação direta</a>
             </div>
-            <div class="tema-switch">
-                <div class="cor-btn btn-preto" title="tema preto" onclick="mudarTema('preto')"></div>
-                <div class="cor-btn btn-branco" title="tema branco" onclick="mudarTema('branco')"></div>
-                <div class="cor-btn btn-azul" title="tema azul" onclick="mudarTema('azul')"></div>
-                <div class="cor-btn btn-rosa" title="tema rosa" onclick="mudarTema('rosa')"></div>
+            <div class="tema-switcher">
+                <div class="circulo-cor branco" data-tema="branco" title="tema claro"></div>
+                <div class="circulo-cor preto" data-tema="preto" title="tema escuro"></div>
+                <div class="circulo-cor azul" data-tema="azul" title="tema azul"></div>
+                <div class="circulo-cor rosa" data-tema="rosa" title="tema rosa"></div>
             </div>
         </div>
 
-        <h1 class="titulo-principal">⚗️ Reações Químicas <span style="font-size:1.5rem;">• átomos em transformação</span></h1>
-        <div class="subtitulo">Entenda como a matéria se rearranja — exemplos, teoria e perguntas interativas</div>
-
-        <!-- 5 exemplos em cards retangulares -->
-        <div class="exemplos-grid">
-            <div class="card-exemplo">⚡ Ferrugem <small>oxidação do ferro</small></div>
-            <div class="card-exemplo">🍞 Cozimento <small>reação de Maillard</small></div>
-            <div class="card-exemplo">🕯️ Combustão <small>oxigênio + vela</small></div>
-            <div class="card-exemplo">🧪 Vinagre + bicarb <small>efervescência (ácido-base)</small></div>
-            <div class="card-exemplo">🌿 Fotossíntese <small>luz + CO₂ → glicose</small></div>
-        </div>
-
-        <!-- Tópico GRANDE explicando tudo -->
-        <div class="topico-grande">
-            <h2>🧽 O Universo das Reações Químicas – Tudo que sabemos até hoje</h2>
-            <p>Reações químicas são processos onde substâncias iniciais (reagentes) se transformam em novas substâncias (produtos) por meio do rearranjo de átomos. As ligações químicas são quebradas e formadas, conservando a massa (Lei de Lavoisier) e envolvendo trocas de energia. Até hoje, a ciência já descreveu milhões de reações, desde as simples como a precipitação de sais até as complexas reações nucleares. Elas são classificadas em: síntese, decomposição, simples troca, dupla troca, oxirredução, ácido-base, polimerização, e muito mais. </p>
-            <p>⚛️ <strong>Teoria das colisões:</strong> para uma reação ocorrer, as partículas devem colidir com orientação favorável e energia suficiente (energia de ativação). Fatores como temperatura, concentração, superfície de contato e catalisadores influenciam a velocidade. Através da termoquímica, sabemos que reações podem liberar calor (exotérmicas) ou absorver (endotérmicas). Mecanismos quânticos explicam estados de transição, orbitais moleculares e até reações ultrarrápidas (femtossegundos). A química moderna investiga reações em células, estrelas, e laboratórios de ponta, sintetizando fármacos, materiais e combustíveis limpos.</p>
-        </div>
-
-        <!-- Seção Perguntas + reset -->
-        <div class="perguntas-section" id="perguntas-bloco">
-            <div class="perguntas-header">
-                <h3>📋 Teste seus conhecimentos</h3>
-                <button id="resetQuestionsBtn">⟳ Trocar todas as perguntas</button>
+        <!-- PÁGINA HOME (início) -->
+        <div id="pagina-home" class="pagina ativa">
+            <div class="card" style="text-align: center;">
+                <h1>⚗️ reações químicas</h1>
+                <p style="font-size: 1.3rem; color: var(--texto-secundario);">transformações da matéria • energia • novas substâncias</p>
             </div>
-            <div class="lista-perguntas" id="perguntasContainer">
-                <!-- perguntas inseridas via JS -->
+
+            <!-- 5 tópicos retangulares (exemplos) -->
+            <h2>🔬 cinco exemplos do cotidiano</h2>
+            <div class="exemplos-grid">
+                <div class="exemplo-item">⚡ ferrugem (oxidação do ferro)</div>
+                <div class="exemplo-item">🍞 fermentação do pão</div>
+                <div class="exemplo-item">🔥 combustão da gasolina</div>
+                <div class="exemplo-item">🥤 efervescência (bicarbonato + vinagre)</div>
+                <div class="exemplo-item">📸 fotossíntese (clorofila + luz)</div>
+            </div>
+
+            <!-- tópico grande explicando tudo até hoje -->
+            <div class="card">
+                <h2>🧪 o que sabemos até hoje sobre reações químicas</h2>
+                <div class="texto-grande">
+                    <p>Reação química é um processo em que substâncias (reagentes) se transformam em outras (produtos) por rearranjo de átomos. Envolve quebra e formação de ligações, sempre acompanhada de variação energética. As leis ponderais (Lavoisier: massa se conserva; Proust: proporções fixas) são a base. Conhecemos hoje mecanismos detalhados: reações de síntese, análise, simples-troca, dupla-troca, redox, ácido-base, e reações orgânicas (esterificação, polimerização). A velocidade depende de temperatura, concentração, superfície de contato e catalisadores. O equilíbrio químico (Le Chatelier) explica reversibilidade. A termoquímica mede entalpia; a eletroquímica estuda transferência de elétrons. A química quântica desvendou orbitais moleculares e estados de transição. Em suma, reações são a linguagem da transformação da matéria.</p>
+                </div>
+            </div>
+
+            <!-- QUIZ com 5 perguntas (aqui) -->
+            <div class="quiz-container" id="quiz-home">
+                <h2>📝 quiz: teste seu conhecimento (níveis do fácil ao difícil)</h2>
+                <div id="perguntas-wrapper"></div>
+                <div class="acoes-quiz">
+                    <button class="btn" id="verificar-respostas">✅ verificar respostas</button>
+                    <button class="btn btn-secundario" id="trocar-perguntas">🔄 trocar perguntas</button>
+                </div>
+                <div id="resultado-quiz" style="margin-top: 1.5rem; font-weight: 600;"></div>
             </div>
         </div>
-        <div class="footer">ciência em evolução • reage e transforma • 2025</div>
+
+        <!-- PÁGINA EXPLICAÇÃO DIRETA (logo acima do site) -->
+        <div id="pagina-explicacao" class="pagina">
+            <div class="card">
+                <h2>📘 explicação direta: reação química</h2>
+                <div style="font-size: 1.2rem; background: var(--bloco-exemplo); padding: 2rem; border-radius: 1.5rem;">
+                    <p><strong>Reação química</strong> é a transformação de uma ou mais substâncias em outras diferentes, com alteração de suas propriedades e identidade química. Ocorre quando ligações entre átomos são quebradas e formadas. Pode ser representada por uma equação química (ex: 2 H₂ + O₂ → 2 H₂O). Evidências comuns: mudança de cor, liberação de gás, formação de precipitado, absorção/liberação de calor ou luz. Toda reação obedece à lei da conservação da massa (Lavoisier).</p>
+                </div>
+            </div>
+            <!-- repetimos os exemplos aqui também para manter conteúdo rico (opcional) -->
+            <h2>⚡ exemplos rápidos</h2>
+            <div class="exemplos-grid">
+                <div class="exemplo-item">🌿 respiração celular</div>
+                <div class="exemplo-item">🧴 neutralização (antiácido)</div>
+                <div class="exemplo-item">⚙️ apodrecimento de fruta</div>
+                <div class="exemplo-item">💥 pólvora queimando</div>
+                <div class="exemplo-item">🥚 cozimento do ovo</div>
+            </div>
+        </div>
+
+        <footer>🧪 reações químicas • site interativo • as perguntas mudam ao clicar em "trocar"</footer>
     </div>
 
     <script>
-        // ---------- sistema de temas ----------
-        function mudarTema(tema) {
-            document.body.className = ''; // remove todas as classes
-            document.body.classList.add(`tema-${tema}`);
-        }
-
-        // ---------- banco de perguntas (muito fácil → difícil) ----------
-        const bancoPerguntas = [
-            // Nível 1 (muito fácil)
-            { pergunta: "Qual gás é necessário para a combustão?", resposta: "oxigênio", dificuldade: "muito fácil" },
-            { pergunta: "A ferrugem é óxido de que metal?", resposta: "ferro", dificuldade: "muito fácil" },
-            // Nível 2 (fácil)
-            { pergunta: "Reação que libera calor é chamada de:", resposta: "exotérmica", dificuldade: "fácil" },
-            { pergunta: "Qual o pH de uma substância neutra como a água?", resposta: "7", dificuldade: "fácil" },
-            // Nível 3 (médio)
-            { pergunta: "Na reação 2H₂ + O₂ → 2H₂O, qual é o coeficiente do oxigênio?", resposta: "1", dificuldade: "médio" },
-            { pergunta: "Quem propôs a Lei da Conservação da Massa?", resposta: "lavoisier", dificuldade: "médio" },
-            // Nível 4 (difícil)
-            { pergunta: "Tipo de reação onde um composto orgânico perde hidrogênio:", resposta: "oxidação", dificuldade: "difícil" },
-            { pergunta: "Nome do efeito em que um catalisador acelera apenas um caminho reacional:", resposta: "seletividade", dificuldade: "difícil" },
-            // Nível 5 (muito difícil)
-            { pergunta: "Orbital molecular vazio que participa de reações de substituição eletrofílica:", resposta: "p", dificuldade: "muito difícil" },
-            { pergunta: "Etapa lenta que determina a velocidade de uma reação em cadeia:", resposta: "etapa determinante", dificuldade: "muito difícil" }
-        ];
-
-        // Embaralhar e pegar 5 perguntas com níveis crescentes (adaptado: mas garantimos dificuldade crescente)
-        function gerarPerguntas() {
-            // Para garantir uma progressão de dificuldade, vamos selecionar uma de cada nível se possível
-            const niveis = ["muito fácil", "fácil", "médio", "difícil", "muito difícil"];
-            let selecionadas = [];
-            
-            // para cada nível, filtra possíveis, escolhe uma aleatória
-            niveis.forEach(nivel => {
-                const doNivel = bancoPerguntas.filter(q => q.dificuldade === nivel);
-                if (doNivel.length > 0) {
-                    const randomIndex = Math.floor(Math.random() * doNivel.length);
-                    selecionadas.push({ ...doNivel[randomIndex] }); // cópia
-                } else {
-                    // fallback (caso não tenha, repete alguma)
-                    selecionadas.push({ pergunta: "exemplo?", resposta: "x", dificuldade: nivel });
+        (function() {
+            // ----- BASE DE PERGUNTAS (5 niveis, sempre 5 perguntas) -----
+            const bancoPerguntas = [
+                { // facil 1
+                    pergunta: "Qual é a fórmula da água?",
+                    alternativas: ["A) H₂O₂", "B) H₂O", "C) CO₂", "D) O₂"],
+                    correta: 1, // B) H₂O
+                    nivel: "muito fácil"
+                },
+                { // facil 2
+                    pergunta: "A ferrugem é formada principalmente por:",
+                    alternativas: ["A) óxido de alumínio", "B) carbonato de cálcio", "C) óxido de ferro (III)", "D) cloreto de sódio"],
+                    correta: 2, // C
+                    nivel: "fácil"
+                },
+                { // médio 3
+                    pergunta: "Qual o gás liberado na reação de bicarbonato com vinagre?",
+                    alternativas: ["A) oxigênio", "B) hidrogênio", "C) gás carbônico (CO₂)", "D) nitrogênio"],
+                    correta: 2, // C
+                    nivel: "médio"
+                },
+                { // dificil 4
+                    pergunta: "Numa reação de neutralização, ácido clorídrico (HCl) reage com hidróxido de sódio (NaOH) formando:",
+                    alternativas: ["A) NaCl + H₂O", "B) Cl₂ + NaOH", "C) NaH + ClO₂", "D) HClO + Na"],
+                    correta: 0, // A
+                    nivel: "difícil"
+                },
+                { // muito dificil 5
+                    pergunta: "A equação 2 H₂ + O₂ → 2 H₂O representa uma reação de:",
+                    alternativas: ["A) análise", "B) simples troca", "C) síntese ou adição", "D) dupla troca"],
+                    correta: 2, // C
+                    nivel: "muito difícil"
                 }
-            });
+            ];
 
-            // Se por acaso não tiver 5, preenche com primeiras (mas nosso banco tem 10)
-            while (selecionadas.length < 5) {
-                selecionadas.push(bancoPerguntas[0]);
+            // segundo banco (alternativo para trocar)
+            const bancoPerguntas2 = [
+                {
+                    pergunta: "Qual destes é um exemplo de reação de combustão?",
+                    alternativas: ["A) gelo derretendo", "B) palito de fósforo queimando", "C) dissolução de açúcar", "D) evaporação da água"],
+                    correta: 1,
+                    nivel: "muito fácil"
+                },
+                {
+                    pergunta: "O gás necessário para a ferrugem ocorrer é:",
+                    alternativas: ["A) nitrogênio", "B) oxigênio", "C) dióxido de carbono", "D) hélio"],
+                    correta: 1,
+                    nivel: "fácil"
+                },
+                {
+                    pergunta: "Qual é o produto da reação de um óxido ácido (CO₂) com água?",
+                    alternativas: ["A) base", "B) ácido carbônico", "C) sal", "D) hidrogênio"],
+                    correta: 1,
+                    nivel: "médio"
+                },
+                {
+                    pergunta: "Na reação Zn + 2 HCl → ZnCl₂ + H₂, quem sofre oxidação?",
+                    alternativas: ["A) H", "B) Cl", "C) Zn", "D) não há redox"],
+                    correta: 2,
+                    nivel: "difícil"
+                },
+                {
+                    pergunta: "Em termos de cinética química, um catalisador atua:",
+                    alternativas: ["A) aumentando a energia de ativação", "B) diminuindo a energia de ativação", "C) deslocando o equilíbrio", "D) consumindo reagentes"],
+                    correta: 1,
+                    nivel: "muito difícil"
+                }
+            ];
+
+            // estado atual das perguntas (alterna)
+            let perguntasAtuais = [...bancoPerguntas];
+
+            // referencia para o wrapper
+            const wrapper = document.getElementById('perguntas-wrapper');
+            const resultadoDiv = document.getElementById('resultado-quiz');
+            const verificarBtn = document.getElementById('verificar-respostas');
+            const trocarBtn = document.getElementById('trocar-perguntas');
+
+            // FUNÇÃO renderizar perguntas no HTML
+            function renderizarQuiz(perguntasArray) {
+                let html = '';
+                perguntasArray.forEach((q, idx) => {
+                    html += `<div class="pergunta-card" data-qidx="${idx}">`;
+                    html += `<div class="pergunta-texto">${idx+1}. ${q.pergunta}  <span style="font-size:0.9rem; background:var(--borda); padding:0.2rem 1rem; border-radius:40px;">${q.nivel}</span></div>`;
+                    html += `<div class="alternativas" id="alt-${idx}">`;
+                    q.alternativas.forEach((alt, altIdx) => {
+                        html += `<label><input type="radio" name="perg${idx}" value="${altIdx}"> ${alt}</label>`;
+                    });
+                    html += `</div>`;
+                    html += `<div class="feedback" id="fb-${idx}"></div>`;
+                    html += `</div>`;
+                });
+                if (wrapper) wrapper.innerHTML = html;
+                resultadoDiv.innerHTML = ''; // limpa resultado anterior
             }
-            return selecionadas.slice(0,5);
-        }
 
-        // Renderizar perguntas no container
-        let perguntasAtuais = [];
-
-        function renderPerguntas(perguntasArray) {
-            const container = document.getElementById('perguntasContainer');
-            container.innerHTML = ''; // limpa
-
-            perguntasArray.forEach((q, index) => {
-                const div = document.createElement('div');
-                div.className = 'pergunta-item';
-                div.dataset.respostaCorreta = q.resposta.toLowerCase().trim();
-                div.dataset.perguntaId = index;
-
-                div.innerHTML = `
-                    <div class="pergunta-texto">
-                        <span>${index+1}. ${q.pergunta}</span>
-                        <span class="dificuldade">${q.dificuldade}</span>
-                    </div>
-                    <div class="resposta-area">
-                        <input type="text" placeholder="Sua resposta..." class="resposta-input" />
-                        <button class="responder-btn">Responder</button>
-                    </div>
-                    <div class="feedback"></div>
-                `;
-
-                container.appendChild(div);
-            });
-
-            // Adiciona listeners para cada botão responder
-            document.querySelectorAll('.responder-btn').forEach(btn => {
-                btn.addEventListener('click', function(e) {
-                    const item = e.target.closest('.pergunta-item');
-                    const input = item.querySelector('.resposta-input');
-                    const feedback = item.querySelector('.feedback');
-                    const respostaUser = input.value.trim().toLowerCase();
-                    const correta = item.dataset.respostaCorreta;
-
-                    if (respostaUser === '') {
-                        feedback.innerText = '✏️ Digite uma resposta.';
-                        return;
+            // verificar respostas
+            function verificarRespostas() {
+                let acertos = 0;
+                perguntasAtuais.forEach((q, idx) => {
+                    const radios = document.getElementsByName(`perg${idx}`);
+                    let selecionado = null;
+                    for (let radio of radios) {
+                        if (radio.checked) {
+                            selecionado = parseInt(radio.value);
+                            break;
+                        }
                     }
-
-                    if (respostaUser === correta) {
-                        feedback.innerText = '✅ Correto!';
+                    const fb = document.getElementById(`fb-${idx}`);
+                    if (selecionado === q.correta) {
+                        acertos++;
+                        if (fb) fb.innerHTML = '✅ correto!';
                     } else {
-                        feedback.innerText = `❌ Incorreto. A resposta esperada era: "${item.dataset.respostaCorreta}"`;
+                        if (fb) fb.innerHTML = '❌ errado.';
+                    }
+                });
+                resultadoDiv.innerHTML = `você acertou ${acertos} de ${perguntasAtuais.length}.`;
+            }
+
+            // trocar perguntas (alterna entre bancos)
+            function trocarPerguntas() {
+                // alterna entre bancos
+                if (perguntasAtuais === bancoPerguntas) {
+                    perguntasAtuais = [...bancoPerguntas2];
+                } else {
+                    perguntasAtuais = [...bancoPerguntas];
+                }
+                renderizarQuiz(perguntasAtuais);
+            }
+
+            // inicializa
+            if (wrapper) {
+                renderizarQuiz(perguntasAtuais);
+            }
+
+            // eventos botões
+            if (verificarBtn) verificarBtn.addEventListener('click', verificarRespostas);
+            if (trocarBtn) trocarBtn.addEventListener('click', trocarPerguntas);
+
+            // ----- TROCAR TEMA (cor) -----
+            const body = document.body;
+            const temas = {
+                branco: 'tema-branco',
+                preto: 'tema-preto',
+                azul: 'tema-azul',
+                rosa: 'tema-rosa'
+            };
+
+            document.querySelectorAll('.circulo-cor').forEach(circulo => {
+                circulo.addEventListener('click', (e) => {
+                    const temaEscolhido = e.target.classList[1]; // branco, preto, etc
+                    if (temas[temaEscolhido]) {
+                        body.className = temas[temaEscolhido]; // substitui todas as classes
                     }
                 });
             });
-        }
 
-        // Carregar novas perguntas (respeitando dificuldade crescente)
-        function carregarNovasPerguntas() {
-            perguntasAtuais = gerarPerguntas();
-            renderPerguntas(perguntasAtuais);
-        }
+            // ----- NAVEGAÇÃO ENTRE ABAS (início / explicação) -----
+            const linksAbas = document.querySelectorAll('.link-aba');
+            const paginas = {
+                home: document.getElementById('pagina-home'),
+                explicacao: document.getElementById('pagina-explicacao')
+            };
 
-        // Evento do botão reset (trocar perguntas)
-        document.getElementById('resetQuestionsBtn').addEventListener('click', function() {
-            carregarNovasPerguntas();
-        });
+            function ativarAba(alvoId) {
+                // esconde todas
+                Object.values(paginas).forEach(p => p.classList.remove('ativa'));
+                // mostra a escolhida
+                if (paginas[alvoId]) paginas[alvoId].classList.add('ativa');
+                // atualizar estilo dos links
+                linksAbas.forEach(link => {
+                    link.classList.remove('ativo');
+                    if (link.dataset.pagina === alvoId) link.classList.add('ativo');
+                });
+            }
 
-        // Inicializa com perguntas aleatórias na primeira carga
-        window.addEventListener('load', () => {
-            carregarNovasPerguntas();
-        });
+            linksAbas.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const paginaId = link.dataset.pagina; // 'home' ou 'explicacao'
+                    ativarAba(paginaId);
+                });
+            });
 
-        // opção: garantir que tema branco seja o padrão (já está na tag body)
-        // Mas caso queira chamar o tema inicial explícito: 
-        mudarTema('branco'); // reforça
+            // fallback: se clicar em "explicação direta" mostra aquela página, mas o conteúdo explicativo já está nela
+            // também pode acessar pelo link.
+        })();
     </script>
+    <style>
+        /* pequeno ajuste para link ativo */
+        .link-aba.ativo {
+            border-bottom-color: var(--accent) !important;
+            color: var(--accent) !important;
+        }
+    </style>
 </body>
 </html>
